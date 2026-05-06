@@ -29,14 +29,13 @@ function ProjectNCR() {
 
                         {/* Gradient Overlay */}
                         <div className="poster-overlay d-flex justify-content-center align-items-center">
-                            <a
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-outline-light fw-semibold"
-                            >
-                                🔗 Live Demo
-                            </a>
+                            <button
+  type="button"
+  className="btn btn-outline-light fw-semibold"
+  disabled
+>
+  🔗 Live Demo (Coming Soon)
+</button>
                         </div>
                     </motion.div>
                 </div>
