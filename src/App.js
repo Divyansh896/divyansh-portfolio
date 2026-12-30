@@ -13,7 +13,12 @@ import ContactForm from "./Components/ContactForm/ContactForm";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <div className="App bg-dark">
         <header className="App-header">
           <Navbar />
