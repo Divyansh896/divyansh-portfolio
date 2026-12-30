@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import './Projects.css';
 function ProjectNiaCrm() {
     return (
-        <div className="container py-5">
+        <>
+        <article className="project-card">
             <div className="row">
                 {/* Text Column (Right) for NIA CRM */}
                 <div className="col-md-6 px-4">
@@ -81,21 +82,12 @@ function ProjectNiaCrm() {
                             }}
                         />
 
-                        {/* Overlay */}
-                        <div className="poster-overlay d-flex justify-content-center align-items-center">
-                            <button
-  type="button"
-  className="btn btn-outline-light fw-semibold"
-  disabled
->
-  🔗 Live Demo (Coming Soon)
-</button>
-                        </div>
                     </motion.div>
                 </div>
 
 
             </div>
+        </article>
 
             <div
                 className="modal fade"
@@ -232,18 +224,11 @@ function ProjectNiaCrm() {
                             <p className="text-success">🚀 Built by Stellar Co.</p>
                         </div>
 
-                        <div className="modal-footer">
-                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
-                                Close
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
 
-        </div>
-
-
+        </>
     );
 }
 

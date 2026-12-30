@@ -4,7 +4,8 @@ import './Projects.css';
 function ProjectGymManagement() {
     return (
         <>
-            <div className="row align-items-center">
+            <article className="project-card">
+            <div className="row">
 
                 {/* Text Column (Left) */}
                 <div className="col-md-6 px-4">
@@ -78,20 +79,11 @@ function ProjectGymManagement() {
                             }}
                         />
 
-                        {/* Gradient Overlay */}
-                        <div className="poster-overlay d-flex justify-content-center align-items-center">
-                            <button
-  type="button"
-  className="btn btn-outline-light fw-semibold"
-  disabled
->
-  🔗 Live Demo (Coming Soon)
-</button>
-                        </div>
                     </motion.div>
                 </div>
 
             </div>
+            </article>
 
             <div
                 className="modal fade"
@@ -240,15 +232,6 @@ function ProjectGymManagement() {
                             </p>
                         </div>
 
-                        <div className="modal-footer">
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                data-bs-dismiss="modal"
-                            >
-                                Close
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>

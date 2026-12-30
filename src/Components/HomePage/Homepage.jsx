@@ -95,359 +95,142 @@ function Homepage() {
 
 
     return (
-        <main role="main" className="text-white home-section">
-            {/* Home Section */}
-            <section id="home" className="d-flex align-items-center">
-                <div className="container">
-                    <div className="wrapper">
-                        <motion.img
-                            src="/profile.jpg"
-                            alt="Divyansh"
-                            animate={controls} // runs on load
-                            className="circle-img float-left me-md-4 mb-4 mb-md-0"
-                            variants={imgVariant}   // <-- separate image variant
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                        />
-
-                        {/* Intro Text */}
-                        <motion.div
-                            className="intro-text"
-                            variants={homeVariant}
-                            initial="hidden"
-                            animate={controls} // runs on load
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                        >
-                            <motion.h1
-                                className="fw-bold text-gradient mb-3"
-                                variants={homeChildVariant}
-                                animate={controls} // runs on load
-                            >
-                                Hi, I’m <b>Divyansh</b>
-                            </motion.h1>
-
-                            <motion.p className="fw-semibold mb-2" variants={homeChildVariant} animate={controls}>
-                                Full-Stack Developer | React, ASP.NET, SQL Server
-                            </motion.p>
-
-                            <motion.p className="fw-semibold mb-3" variants={homeChildVariant} animate={controls}>
-                                I build full-stack web apps using C#, ASP.NET Core, and React — focused
-                                on clean code, scalability, and real-world impact.
-                            </motion.p>
-
-                            <motion.div className="buttons d-flex gap-3 mb-3" variants={homeChildVariant} animate={controls}>
-                                <Link to="/projects" className="btn btn-primary btn-sm">
-                                    Explore My Work
-                                </Link>
-
-                                <a href="./DivyanshCV.pdf" className="btn btn-outline-light btn-sm" download>
-                                    Download My CV
-                                </a>
-                            </motion.div>
-
-                            <motion.div className="social-media-btns d-flex gap-3" variants={homeChildVariant} animate={controls}>
-                                <a href="https://github.com/divyansh896" target="_blank" rel="noreferrer">
-                                    <FaGithub />
-                                </a>
-                                <a href="https://instagram.com/divyansh.__x" target="_blank" rel="noreferrer">
-                                    <FaInstagram />
-                                </a>
-                                <a href="https://www.linkedin.com/in/divyansh-divyansh-318a2a33a/" target="_blank" rel="noreferrer">
-                                    <FaLinkedin />
-                                </a>
-                            </motion.div>
+        <main role="main" className="home-section">
+            <section id="home">
+                <div className="container hero-shell">
+                    <motion.div
+                        className="hero-copy"
+                        variants={homeVariant}
+                        initial="hidden"
+                        animate={controls}
+                    >
+                        <div className="hero-kicker">Full-stack developer · Vancouver</div>
+                        <motion.h1 className="hero-title" variants={homeChildVariant}>
+                            Building<br />at the edge<br />of <em>ideas.</em>
+                        </motion.h1>
+                        <motion.p className="hero-role" variants={homeChildVariant}>
+                            I’m Divyansh — a full-stack developer crafting considered digital experiences
+                            with React, ASP.NET Core, and SQL Server.
+                        </motion.p>
+                        <motion.div className="hero-actions" variants={homeChildVariant}>
+                            <Link to="/projects" className="btn btn-primary">Selected work</Link>
+                            <a href="./DivyanshCV.pdf" className="btn btn-outline-light" download>Download CV</a>
                         </motion.div>
-                    </div>
+                        <motion.div className="social-media-btns d-flex" variants={homeChildVariant}>
+                            <a href="https://github.com/divyansh896" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
+                            <a href="https://instagram.com/divyansh.__x" aria-label="Instagram" target="_blank" rel="noreferrer"><FaInstagram /></a>
+                            <a href="https://www.linkedin.com/in/divyansh-divyansh-318a2a33a/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin /></a>
+                        </motion.div>
+                    </motion.div>
+
+                    <motion.div
+                        className="hero-portrait"
+                        variants={imgVariant}
+                        initial="hidden"
+                        animate={controls}
+                    >
+                        <img src="/profile.jpg" alt="Divyansh" />
+                        <span className="portrait-caption">Developer · Designer · Creator</span>
+                    </motion.div>
                 </div>
             </section>
 
             <section id="Skills">
-                {/* Skills Section */}
-                <div className="container py-5 d-flex flex-column align-items-center">
-                    <h2 className="mb-4 text-gradient fw-bold text-center">
-                        Skills & Technologies
-                    </h2>
-
+                <div className="container">
+                    <div className="section-kicker">Capabilities</div>
+                    <h2 className="editorial-heading">Technology, refined into craft.</h2>
                     <motion.div
+                        className="skills-wrapper"
                         variants={SkillVarients}
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: false, amount: 0.2 }}
-                        className="skills-wrapper d-flex flex-wrap justify-content-center gap-4"
-                        style={{ maxWidth: "900px" }}
                         id="skills"
                     >
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaReact className="text-primary icon-small" />
-                            <span className="fw-semibold">React Apps</span>
-                        </motion.div>
-
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaGlobe className="text-success icon-small" />
-                            <span className="fw-semibold">Web Applications</span>
-                        </motion.div>
-
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaDatabase className="text-warning icon-small" />
-                            <span className="fw-semibold">SQL & Databases</span>
-                        </motion.div>
-
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaCogs className="text-danger icon-small" />
-                            <span className="fw-semibold">REST APIs (ASP.NET Core)</span>
-                        </motion.div>
-
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaMobileAlt className="text-info icon-small" />
-                            <span className="fw-semibold">.NET MAUI (Mobile)</span>
-                        </motion.div>
-
-                        <motion.div
-                            variants={SkillItemVariants}
-                            className="skill-item d-flex align-items-center gap-3 p-3 border rounded-3 shadow-sm"
-                            whileHover={{ scale: 1.05, boxShadow: "0 6px 20px rgba(0,0,0,0.25)" }}
-                        >
-                            <FaGitAlt className="text-dark icon-small" />
-                            <span className="fw-semibold">Git & GitHub</span>
-                        </motion.div>
+                        {[
+                            [FaReact, "React applications"],
+                            [FaGlobe, "Web applications"],
+                            [FaDatabase, "SQL & databases"],
+                            [FaCogs, "ASP.NET Core APIs"],
+                            [FaMobileAlt, ".NET MAUI"],
+                            [FaGitAlt, "Git & GitHub"],
+                        ].map(([Icon, label]) => (
+                            <motion.div className="skill-item" variants={SkillItemVariants} key={label}>
+                                <Icon />
+                                <span>{label}</span>
+                            </motion.div>
+                        ))}
                     </motion.div>
                 </div>
-
             </section>
 
-            {/* Developer Snapshot Section */}
             <section id="snapshot">
-                <motion.div
-                    className="container py-5"
-                    id="stats"
-                    variants={statsContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false, amount: 0.1 }}
-                >
-                    <h2 className="text-center mb-5 fw-bold text-gradient">
-                        My Developer Snapshot
-                    </h2>
-
-                    <div className="row g-4 text-center justify-content-center">
-                        {/* Card 1 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaCode className="text-primary icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">10+ Full-Stack Projects</h5>
-                                <p className="small mb-0">Projects Completed</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 2 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaUser className="text-success icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">2 Team-Based Projects</h5>
-                                <p className="small mb-0">Internships / Roles</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 3 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaTools className="text-danger icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">12+ Technologies</h5>
-                                <p className="small mb-0">React, .NET, SQL, etc.</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 4 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaDatabase className="text-warning icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">6 Databases</h5>
-                                <p className="small mb-0">SQL & NoSQL Designed</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 5 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaLink className="text-info icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">3+ APIs</h5>
-                                <p className="small mb-0">REST APIs Built</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 6 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaGithub className="text-white icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">5+ Projects</h5>
-                                <p className="small mb-0">GitHub Repositories</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 7 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaHourglass className="text-secondary icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">1000+ Hours</h5>
-                                <p className="small mb-0">Self-Learning Time</p>
-                            </div>
-                        </motion.div>
-
-                        {/* Card 8 */}
-                        <motion.div
-                            variants={cardVariants}
-                            whileInView="visible"
-                            initial="hidden"
-                            viewport={{ once: false, amount: 0.5 }}
-                            className="col-12 col-md-4"
-                        >
-                            <div className="stat-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
-                                <FaTools className="text-white icon-large mb-2" />
-                                <h5 className="fw-bold mt-2 text-gradient">Multiple Tools</h5>
-                                <p className="small mb-0">VS Code, Postman, Git, Azure...</p>
-                            </div>
-                        </motion.div>
-                    </div>
-                </motion.div>
-
-            </section>
-
-            {/* About Section */}
-
-            <section id="about" className="about-section  container py-5">
-                <div className="row align-items-start">
-                    {/* About Text */}
-                    <div className="col-12">
-                        <motion.div
-                            className="about-wrapper"
-                            variants={paragraphVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: false, amount: 0.2 }}
-                        >
-                            <motion.img
-                                src="/profile.jpg"
-                                alt="Divyansh"
-                                className="circle-img float-left"
-                                initial={{ opacity: 0, scale: 0 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.8, ease: "easeOut" }}
-                                viewport={{ once: false, amount: 0.2 }}
-                            />
-
-                            <motion.h2 className="mb-4 fw-bold text-gradient" variants={paragraphVariants}>
-                                About Me
-                            </motion.h2>
-
-                            <motion.p className="mb-3 text-white" variants={paragraphVariants}>
-                                I’m <strong>Divyansh</strong>, a passionate Full-Stack Developer with a diploma in Computer Programming from{" "}
-                                <strong>Niagara College</strong>.
-                            </motion.p>
-
-                            <motion.p className="mb-3 text-white" variants={paragraphVariants}>
-                                I build responsive, scalable applications using <strong>React</strong>, <strong>ASP.NET Core</strong>, and{" "}
-                                <strong>SQL Server</strong> — focused on clean code, performance, and real-world impact.
-                            </motion.p>
-
-                            <motion.p className="mb-3 text-white" variants={paragraphVariants}>
-                                I enjoy solving complex problems, collaborating with teams, and constantly learning new technologies to create cutting-edge apps.
-                            </motion.p>
-
-                            <motion.p className="mb-0 text-white" variants={paragraphVariants}>
-                                Outside coding, I explore tech trends, design, and digital art. I also love creating interactive, user-friendly interfaces.
-                            </motion.p>
-                        </motion.div>
-                    </div>
+                <div className="container">
+                    <div className="section-kicker">Selected metrics</div>
+                    <h2 className="editorial-heading">Experience in perspective.</h2>
+                    <motion.div
+                        className="snapshot-grid"
+                        variants={statsContainer}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: false, amount: 0.1 }}
+                    >
+                        {[
+                            [FaCode, "10+", "Full-stack projects"],
+                            [FaUser, "2", "Team-led projects"],
+                            [FaTools, "12+", "Technologies"],
+                            [FaDatabase, "6", "Databases designed"],
+                            [FaLink, "3+", "REST APIs"],
+                            [FaGithub, "5+", "GitHub repositories"],
+                            [FaHourglass, "1000+", "Hours learning"],
+                            [FaTools, "Multiple", "Developer tools"],
+                        ].map(([Icon, value, label]) => (
+                            <motion.div variants={cardVariants} key={label}>
+                                <div className="stat-card">
+                                    <Icon />
+                                    <h5>{value}</h5>
+                                    <p>{label}</p>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </motion.div>
                 </div>
             </section>
 
-            {/* CTA Section */}
-            <section id="cta">
-                {/* 🌟 Call-to-Action Section */}
-                <motion.div
-                    className="container py-5 text-center"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    viewport={{ once: false, amount: 0.5 }}
-                >
-                    <h2 className="fw-bold text-gradient mb-3">
-                        Have something in your mind? Let's connect!
-                    </h2>
-                    <p className="text-light mb-4">
-                        I’d love to bring your ideas to life. Whether it’s a web app, API,
-                        or full-stack project — I’m here to help.
-                    </p>
-                    <Link to="/contact" className="btn btn-primary btn-lg">
-                        Contact Me
-                    </Link>
-                </motion.div>
+            <section id="about">
+                <div className="container about-layout">
+                    <div className="about-mark" aria-hidden="true">D</div>
+                    <motion.div
+                        className="about-copy"
+                        variants={paragraphVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: false, amount: 0.2 }}
+                    >
+                        <div className="section-kicker">About</div>
+                        <h2 className="editorial-heading">Curiosity is my constant.</h2>
+                        <p>I’m <strong>Divyansh</strong>, a full-stack developer with a diploma in Computer Programming from <strong>Niagara College</strong>.</p>
+                        <p>I build responsive, scalable applications using <strong>React</strong>, <strong>ASP.NET Core</strong>, and <strong>SQL Server</strong> — balancing clean architecture with purposeful, memorable interfaces.</p>
+                        <p>I enjoy complex problems, close collaboration, and turning emerging ideas into practical digital products.</p>
+                    </motion.div>
+                </div>
             </section>
 
+            <section id="cta">
+                <motion.div
+                    className="container contact-cta"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.5 }}
+                >
+                    <div>
+                        <div className="section-kicker">Start a conversation</div>
+                        <h2>Let’s create something worth remembering.</h2>
+                        <p>Web applications, APIs, or full-stack ideas — let’s give them a considered digital form.</p>
+                    </div>
+                    <Link to="/contact" className="btn btn-primary">Contact me</Link>
+                </motion.div>
+            </section>
         </main>
     );
 }

@@ -1,11 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-import Homepage from "./Components/HomePage/Homepage";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
+import Homepage from "./Components/HomePage/Homepage";
 import Projects from "./Components/Projects/Projects";
 import ContactForm from "./Components/ContactForm/ContactForm";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-// ✨ We move AnimatePresence *inside* a wrapper that has access to useLocation()
+
+/**
+ * Application shell shared by every route.
+ * Routing stays at the root so layouts and navigation remain independent of pages.
+ */
 
 function App() {
   return (
@@ -16,10 +20,10 @@ function App() {
         </header>
 
         <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<ContactForm />} />
-      </Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<ContactForm />} />
+        </Routes>
 
         <Footer />
       </div>

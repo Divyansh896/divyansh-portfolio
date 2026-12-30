@@ -15,34 +15,35 @@ function Projects() {
     }, [controls]);
 
   return (
-    <main id="projects" className="py-5 bg-dark text-light">
+    <main id="projects" className="projects-editorial">
       <div className="container">
-        {/* 🌟 Section Heading */}
+        {/* Page introduction establishes the visual and editorial hierarchy. */}
         <motion.div
-          className="text-center mb-5"
+          className="projects-intro"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           exit={{opacity:0, y:-30}}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h2 className="fw-bold display-5 text-gradient">My Projects</h2>
-          <p className="lead mt-3">
+          <span className="projects-kicker">Selected work · 2024—2026</span>
+          <h2>Systems shaped<br />by <em>purpose.</em></h2>
+          <p>
             A collection of projects I’ve contributed to — both as a team lead and as an independent developer.
             Each project reflects my focus on clean architecture, modern design, and scalable development.
           </p>
         </motion.div>
 
-        {/* 👥 Team-Led Projects */}
+        {/* Team-led projects use the same card system as independent work. */}
         <section className="mb-5" aria-label="Team Projects">
           <motion.h3
-            className="fw-semibold mb-4 border-start border-3 ps-3"
+            className="projects-section-title"
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -30 }}
             transition={{ duration: 0.6 }}
           >
-            Team Projects — As Lead Developer
+            <span>01</span> Team projects
           </motion.h3>
 
           <ProjectNiaCrm />
@@ -52,17 +53,17 @@ function Projects() {
 
         <hr />
 
-        {/* 💻 Solo Projects */}
+        {/* Independent projects remain grouped without introducing a second layout. */}
         <section aria-label="Personal Projects">
           <motion.h3
-            className="fw-semibold mb-4 border-start border-3 ps-3 mt-2"
+            className="projects-section-title"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false }}
             exit={{ opacity: 0, x: -30 }}
             transition={{ duration: 0.6 }}
           >
-            Personal Projects — Independent Development
+            <span>02</span> Independent work
           </motion.h3>
 
           <ProjectGymManagement />

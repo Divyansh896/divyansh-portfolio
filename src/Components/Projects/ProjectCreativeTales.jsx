@@ -5,7 +5,8 @@ import './Projects.css';
 function ProjectCreativeTales() {
   return (
     <>
-      <div className="row align-items-center">
+      <article className="project-card">
+      <div className="row">
 
 
         {/* Text Column (Left) */}
@@ -94,19 +95,10 @@ function ProjectCreativeTales() {
               }}
             />
 
-            {/* Gradient Overlay */}
-            <div className="poster-overlay d-flex justify-content-center align-items-center">
-              <button
-                type="button"
-                className="btn btn-outline-light fw-semibold"
-                disabled
-              >
-                🔗 Live Demo (Coming Soon)
-              </button>
-            </div>
           </motion.div>
         </div>
       </div>
+      </article>
 
 
       <div

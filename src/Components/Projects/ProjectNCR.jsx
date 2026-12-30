@@ -4,7 +4,8 @@ import './Projects.css';
 function ProjectNCR() {
     return (
         <>
-            <div className="row align-items-center">
+            <article className="project-card">
+            <div className="row">
 
                 <div className="col-md-6 d-flex justify-content-center align-items-center">
                     <motion.div
@@ -27,16 +28,6 @@ function ProjectNCR() {
                             }}
                         />
 
-                        {/* Gradient Overlay */}
-                        <div className="poster-overlay d-flex justify-content-center align-items-center">
-                            <button
-  type="button"
-  className="btn btn-outline-light fw-semibold"
-  disabled
->
-  🔗 Live Demo (Coming Soon)
-</button>
-                        </div>
                     </motion.div>
                 </div>
 
@@ -102,6 +93,7 @@ function ProjectNCR() {
 
                 </div>
             </div>
+            </article>
 
             <div
                 className="modal fade"
@@ -328,15 +320,6 @@ function ProjectNCR() {
                             <p className="text-success">🚀 Developed by Stellar Co.</p>
                         </div>
 
-                        <div className="modal-footer">
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                data-bs-dismiss="modal"
-                            >
-                                Close
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>

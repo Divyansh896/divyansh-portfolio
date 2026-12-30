@@ -1,99 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
+
 body {
-  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  background: #08090d;
+  color: #f1ebe2;
+  font-family: "DM Sans", sans-serif;
 }
 
-h1, h2, h3 {
-  font-family: 'Orbitron', sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, serif;
 }
 
-/* ==================== Theme Colors ==================== */
 :root {
-  /* Backgrounds */
-  --bg-primary: #121212;        /* Main background */
-  --bg-secondary: #0a0a0a;      /* Section backgrounds / cards */
-
-  /* Accent Colors */
-  --accent-primary: #7a3eff;    /* Purple / main accent */
-  --accent-secondary: #00d4ff;  /* Neon blue accent */
-  --accent-highlight: #e94560;  /* Pink / red highlight */
-
-  /* Text Colors */
-  --text-primary: #ffffff;      /* Main text */
-  --text-secondary: #b8b8b8;    /* Secondary text / muted */
-
-  /* Borders & hover */
-  --border-muted: #1e1e1e;
-  --hover-accent: #8b5cf6;
-
-  /* Success / positive feedback */
-  --success-accent: #4ade80;
+  --bg-primary: #08090d;
+  --bg-secondary: #0d0e12;
+  --accent-primary: #c39a68;
+  --accent-secondary: #ead7bd;
+  --accent-highlight: #8d5d52;
+  --text-primary: #f1ebe2;
+  --text-secondary: #958d84;
+  --border-muted: #29282b;
+  --hover-accent: #e0ba91;
+  --success-accent: #c39a68;
+  --gradient-primary: linear-gradient(90deg, #ead7bd, #c39a68);
 }
-:root {
-  --gradient-primary: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-highlight));
+
+.App,
+.bg-dark,
+#projects {
+  background: #08090d !important;
+  color: #f1ebe2;
 }
 
 .text-gradient {
-  background: var(--gradient-primary) ;
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-
-/* 🌐 Navbar */
 .navbar {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  min-height: 76px;
+  padding: 18px 0 !important;
+  transition: background 0.35s ease, border 0.35s ease;
 }
+
+.navbar > .navbar-brand,
+.navbar > .navbar-toggler {
+  margin-right: clamp(18px, 4vw, 32px);
+  margin-left: clamp(18px, 4vw, 32px);
+}
+
+.navbar-collapse {
+  padding: 0 clamp(18px, 4vw, 32px);
+}
+
+.navbar-collapse .navbar-nav {
+  padding: 12px 0;
+}
+
+.navbar-collapse .nav-link {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
 .navbar-transparent {
-  background-color: transparent;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar-bg {
+  background: rgba(8, 9, 13, 0.92);
+  border-bottom: 1px solid #29282b;
+  backdrop-filter: blur(18px);
   box-shadow: none;
 }
-.navbar-bg {
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+.navbar-brand {
+  color: #f1ebe2 !important;
+  font-family: "Playfair Display", serif;
+  font-size: 1.45rem !important;
+  letter-spacing: 0.04em;
 }
 
 .navbar a {
-  position: relative;
-  color: #fff;
-  text-decoration: none;
-  padding-bottom: 2px;
-  transition: color 0.3s;
+  color: #cfc5ba !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
 .navbar a::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0%;
-  height: 2px; /* underline thickness */
-  background-color: #fff;
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease, width 0.3s ease;
+  background: #c39a68;
+  height: 1px;
 }
 
-.navbar a:hover::after {
-  width: 100%;
-  transform: translateX(-50%) scaleX(1);
+.navbar-toggler {
+  border-color: #29282b;
 }
 
-
-footer{
-    background-color: rgba(0, 0, 0, 0.5) !important;
+.navbar-toggler-icon {
+  filter: grayscale(1) brightness(1.8);
 }
+
+footer {
+  background: #050608 !important;
+  border-top: 1px solid #29282b;
+  padding-top: 72px !important;
+}
+
+footer h5 {
+  color: #c39a68;
+  font-size: 1.15rem;
+}
+
+footer p,
+footer a {
+  color: #958d84 !important;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: #ead7bd !important;
+}
+
+.btn-primary,
+.btn-primary:focus {
+  background: #c39a68 !important;
+  border: 1px solid #c39a68 !important;
+  color: #08090d !important;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: #ead7bd !important;
+  border-color: #ead7bd !important;
+  color: #08090d !important;
+  box-shadow: none;
+}
+
+.btn-outline-primary,
+.btn-outline-light,
+.btn-outline-secondary {
+  color: #ead7bd !important;
+  border-color: #6d6256 !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-light:hover,
+.btn-outline-secondary:hover {
+  background: #c39a68 !important;
+  color: #08090d !important;
+  border-color: #c39a68 !important;
+}
+
+.btn-secondary {
+  background: #151318 !important;
+  color: #f1ebe2 !important;
+  border-color: #29282b !important;
+}
+
+.text-primary,
+.text-success,
+.text-warning,
+.text-info {
+  color: #c39a68 !important;
+}
+
+.text-danger {
+  color: #b17c72 !important;
+}
+
+.text-white,
+.text-light {
+  color: #f1ebe2 !important;
+}
+
+.text-secondary,
+.text-dark {
+  color: #958d84 !important;
+}
+
+.border,
+.border-top,
+.border-bottom,
+.border-start,
+.border-end,
+hr {
+  border-color: #29282b !important;
+}
+
+pre,
+.table,
+.modal-content {
+  background: #0d0e12 !important;
+  color: #f1ebe2 !important;
+  border-color: #29282b !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #29282b !important;
+}
+
+.modal-backdrop {
+  background: #000;
+}
+
+code {
+  color: #ead7bd;
+}
+
+.form-control,
+.form-select {
+  background: #0d0e12;
+  color: #f1ebe2;
+  border-color: #29282b;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #151318;
+  color: #f1ebe2;
+  border-color: #c39a68;
+  box-shadow: 0 0 0 0.18rem rgba(195, 154, 104, 0.16);
+}
+
 @media screen and (max-width: 768px) {
-  .navbar-transparent {
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  .navbar-transparent,
+  .navbar-bg {
+    background: rgba(8, 9, 13, 0.94);
+    border-bottom: 1px solid #29282b;
   }
-}
-
-@media screen and (min-width: 1440px) {
-  .navbar a {
-    font-size: 1.1rem;}
-  
 }
