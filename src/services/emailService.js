@@ -1,4 +1,4 @@
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 
 const requiredConfiguration = [
   "REACT_APP_EMAILJS_SERVICE_ID",
@@ -32,13 +32,13 @@ export const sendContactEmail = async (formRef) => {
   }
 
   try {
-    // Initialize with the public key before sending to support current EmailJS clients.
-    emailjs.init(process.env.REACT_APP_EMAILJS_PUBLIC_KEY);
-
     const result = await emailjs.sendForm(
       process.env.REACT_APP_EMAILJS_SERVICE_ID,
       process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
-      formRef.current
+      formRef.current,
+      {
+        publicKey: process.env.REACT_APP_EMAILJS_PUBLIC_KEY,
+      }
     );
 
     return { success: true, result };
